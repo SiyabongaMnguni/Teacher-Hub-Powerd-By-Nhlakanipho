@@ -1,0 +1,1 @@
+- [TeacherHub Expo App](teacherhub.md) — Expo mobile app for teacher resource sharing; AsyncStorage-only, no backend DB used.

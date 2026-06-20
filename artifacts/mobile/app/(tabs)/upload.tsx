@@ -1,0 +1,283 @@
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
+import { useColors } from "@/hooks/useColors";
+import { Feather } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { router } from "expo-router";
+import React, { useState } from "react";
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+type ResourceType = "document" | "test" | "video";
+
+const TYPES: { key: ResourceType; label: string; icon: "file-text" | "clipboard" | "play-circle"; color: string }[] = [
+  { key: "document", label: "Document", icon: "file-text", color: "#2563EB" },
+  { key: "test", label: "Test", icon: "clipboard", color: "#F97316" },
+  { key: "video", label: "Video Link", icon: "play-circle", color: "#10B981" },
+];
+
+export default function UploadScreen() {
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const { user } = useAuth();
+  const { addResource } = useData();
+
+  const [type, setType] = useState<ResourceType>("document");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [url, setUrl] = useState("");
+  const [grade, setGrade] = useState("");
+  const [subject, setSubject] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  if (!user) {
+    return (
+      <View style={[styles.notLoggedIn, { backgroundColor: colors.background }]}>
+        <Feather name="lock" size={40} color={colors.mutedForeground} />
+        <Text style={[styles.nlTitle, { color: colors.text }]}>Sign in to share</Text>
+        <Text style={[styles.nlText, { color: colors.mutedForeground }]}>
+          Create an account to upload resources for fellow teachers
+        </Text>
+        <Pressable
+          style={[styles.signInBtn, { backgroundColor: colors.primary }]}
+          onPress={() => router.push("/login")}
+        >
+          <Text style={styles.signInBtnText}>Sign In</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  async function handleSubmit() {
+    if (!title.trim() || !description.trim() || !grade.trim() || !subject.trim()) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+    if (type === "video" && !url.trim()) {
+      setError("Please enter a video URL.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      addResource({
+        userId: user.id,
+        userName: user.name,
+        userSchool: user.school,
+        userProvince: user.province,
+        title: title.trim(),
+        description: description.trim(),
+        type,
+        url: url.trim(),
+        grade: grade.trim(),
+        subject: subject.trim(),
+        province: user.province,
+      });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setSuccess(true);
+      setTitle("");
+      setDescription("");
+      setUrl("");
+      setGrade(user.grade || "");
+      setSubject(user.subject || "");
+      setTimeout(() => {
+        setSuccess(false);
+        router.push("/(tabs)/feed");
+      }, 1800);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const topPad = Platform.OS === "web" ? 67 : insets.top;
+  const inputStyle = [styles.input, { borderColor: colors.border, color: colors.text, backgroundColor: colors.card }];
+
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.background }}
+        contentContainerStyle={{ paddingBottom: Platform.OS === "web" ? 120 : 120 }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={[styles.header, { paddingTop: topPad + 12, backgroundColor: colors.background, borderBottomColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.text }]}>Share a Resource</Text>
+          <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
+            Help fellow teachers across South Africa
+          </Text>
+        </View>
+
+        <View style={styles.body}>
+          {success && (
+            <View style={[styles.successBox, { backgroundColor: "#F0FDF4", borderColor: "#86EFAC" }]}>
+              <Feather name="check-circle" size={16} color="#16A34A" />
+              <Text style={[styles.successText, { color: "#16A34A" }]}>
+                Resource shared successfully!
+              </Text>
+            </View>
+          )}
+
+          {error ? (
+            <View style={[styles.errorBox, { backgroundColor: "#FEF2F2", borderColor: "#FECACA" }]}>
+              <Feather name="alert-circle" size={14} color="#EF4444" />
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          ) : null}
+
+          <Text style={[styles.sectionLabel, { color: colors.text }]}>Resource Type</Text>
+          <View style={styles.typeRow}>
+            {TYPES.map((t) => (
+              <Pressable
+                key={t.key}
+                style={[
+                  styles.typeBtn,
+                  {
+                    backgroundColor: type === t.key ? t.color + "18" : colors.card,
+                    borderColor: type === t.key ? t.color : colors.border,
+                  },
+                ]}
+                onPress={() => { setType(t.key); setError(""); }}
+              >
+                <Feather name={t.icon} size={18} color={type === t.key ? t.color : colors.mutedForeground} />
+                <Text style={[styles.typeBtnText, { color: type === t.key ? t.color : colors.mutedForeground }]}>
+                  {t.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <Text style={[styles.label, { color: colors.text }]}>Title *</Text>
+          <TextInput
+            style={inputStyle}
+            placeholder={type === "test" ? "e.g. Grade 10 Algebra Test – Term 2" : type === "video" ? "e.g. Khan Academy – Linear Equations Series" : "e.g. Photosynthesis Notes & Diagrams"}
+            placeholderTextColor={colors.mutedForeground}
+            value={title}
+            onChangeText={setTitle}
+          />
+
+          <Text style={[styles.label, { color: colors.text }]}>Description *</Text>
+          <TextInput
+            style={[inputStyle, styles.textArea]}
+            placeholder="Describe what this resource contains and who it's for..."
+            placeholderTextColor={colors.mutedForeground}
+            value={description}
+            onChangeText={setDescription}
+            multiline
+            numberOfLines={4}
+            textAlignVertical="top"
+          />
+
+          {type === "video" && (
+            <>
+              <Text style={[styles.label, { color: colors.text }]}>Video URL *</Text>
+              <TextInput
+                style={inputStyle}
+                placeholder="https://www.youtube.com/..."
+                placeholderTextColor={colors.mutedForeground}
+                value={url}
+                onChangeText={setUrl}
+                keyboardType="url"
+                autoCapitalize="none"
+              />
+            </>
+          )}
+
+          {(type === "document" || type === "test") && (
+            <>
+              <Text style={[styles.label, { color: colors.text }]}>Resource Link (optional)</Text>
+              <TextInput
+                style={inputStyle}
+                placeholder="Google Drive / Dropbox link"
+                placeholderTextColor={colors.mutedForeground}
+                value={url}
+                onChangeText={setUrl}
+                keyboardType="url"
+                autoCapitalize="none"
+              />
+            </>
+          )}
+
+          <View style={styles.row}>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.label, { color: colors.text }]}>Grade *</Text>
+              <TextInput
+                style={inputStyle}
+                placeholder="e.g. Grade 10"
+                placeholderTextColor={colors.mutedForeground}
+                value={grade}
+                onChangeText={setGrade}
+                autoCapitalize="words"
+              />
+            </View>
+            <View style={{ width: 12 }} />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.label, { color: colors.text }]}>Subject *</Text>
+              <TextInput
+                style={inputStyle}
+                placeholder="e.g. Maths"
+                placeholderTextColor={colors.mutedForeground}
+                value={subject}
+                onChangeText={setSubject}
+                autoCapitalize="words"
+              />
+            </View>
+          </View>
+
+          <Pressable
+            style={({ pressed }) => [styles.submitBtn, { backgroundColor: colors.primary, opacity: pressed || loading ? 0.85 : 1 }]}
+            onPress={handleSubmit}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <>
+                <Feather name="upload" size={16} color="#fff" />
+                <Text style={styles.submitBtnText}>Share Resource</Text>
+              </>
+            )}
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { padding: 20, paddingBottom: 16, borderBottomWidth: 1 },
+  title: { fontSize: 22, fontFamily: "Inter_700Bold", marginBottom: 4 },
+  subtitle: { fontSize: 14, fontFamily: "Inter_400Regular" },
+  body: { padding: 20 },
+  successBox: { flexDirection: "row", alignItems: "center", gap: 8, padding: 12, borderRadius: 10, borderWidth: 1, marginBottom: 16 },
+  successText: { fontSize: 14, fontFamily: "Inter_500Medium" },
+  errorBox: { flexDirection: "row", alignItems: "center", gap: 8, padding: 12, borderRadius: 10, borderWidth: 1, marginBottom: 16 },
+  errorText: { fontSize: 13, fontFamily: "Inter_400Regular", color: "#EF4444", flex: 1 },
+  sectionLabel: { fontSize: 14, fontFamily: "Inter_500Medium", marginBottom: 10 },
+  typeRow: { flexDirection: "row", gap: 10, marginBottom: 20 },
+  typeBtn: { flex: 1, alignItems: "center", paddingVertical: 14, borderRadius: 12, borderWidth: 1.5, gap: 6 },
+  typeBtnText: { fontSize: 12, fontFamily: "Inter_500Medium" },
+  label: { fontSize: 14, fontFamily: "Inter_500Medium", marginBottom: 6 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: "Inter_400Regular", marginBottom: 16 },
+  textArea: { height: 100, paddingTop: 12 },
+  row: { flexDirection: "row" },
+  submitBtn: { borderRadius: 12, paddingVertical: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 4 },
+  submitBtnText: { fontSize: 16, fontFamily: "Inter_600SemiBold", color: "#fff" },
+  notLoggedIn: { flex: 1, alignItems: "center", justifyContent: "center", padding: 40, gap: 12 },
+  nlTitle: { fontSize: 20, fontFamily: "Inter_700Bold" },
+  nlText: { fontSize: 14, fontFamily: "Inter_400Regular", textAlign: "center", lineHeight: 20 },
+  signInBtn: { marginTop: 8, paddingHorizontal: 32, paddingVertical: 12, borderRadius: 12 },
+  signInBtnText: { fontSize: 15, fontFamily: "Inter_600SemiBold", color: "#fff" },
+});
