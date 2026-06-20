@@ -39,6 +39,10 @@ function RootLayoutNav() {
         name="teacher/[id]"
         options={{ title: "Teacher Profile" }}
       />
+      <Stack.Screen
+        name="forgot-password"
+        options={{ title: "Reset Password", headerShown: true }}
+      />
     </Stack>
   );
 }

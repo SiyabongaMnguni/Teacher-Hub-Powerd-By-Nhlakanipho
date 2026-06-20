@@ -121,6 +121,15 @@ export default function LoginScreen() {
             )}
           </Pressable>
 
+          <Pressable
+            style={styles.forgotBtn}
+            onPress={() => router.push("/forgot-password")}
+          >
+            <Text style={[styles.forgotText, { color: "#2563EB" }]}>
+              Forgot your password?
+            </Text>
+          </Pressable>
+
           <View style={styles.divider}>
             <View style={[styles.divLine, { backgroundColor: colors.border }]} />
             <Text style={[styles.divText, { color: colors.mutedForeground }]}>or</Text>
@@ -256,6 +265,8 @@ const styles = StyleSheet.create({
   },
   divLine: { flex: 1, height: 1 },
   divText: { fontSize: 13, fontFamily: "Inter_400Regular" },
+  forgotBtn: { alignItems: "center", marginBottom: 20, paddingVertical: 4 },
+  forgotText: { fontSize: 14, fontFamily: "Inter_500Medium" },
   registerBtn: {
     borderWidth: 1.5,
     borderRadius: 12,

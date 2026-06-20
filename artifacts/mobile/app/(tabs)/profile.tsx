@@ -99,10 +99,12 @@ export default function ProfileScreen() {
               <Text style={styles.headerTitle}>My Profile</Text>
               <View style={styles.headerActions}>
                 <Pressable onPress={() => setEditing(!editing)} style={styles.editBtn}>
-                  <Feather name={editing ? "x" : "edit-2"} size={18} color="#fff" />
+                  <Feather name={editing ? "x" : "edit-2"} size={14} color="#1D4ED8" />
+                  <Text style={styles.editBtnText}>{editing ? "Cancel" : "Edit"}</Text>
                 </Pressable>
                 <Pressable onPress={handleLogout} style={styles.logoutBtn}>
-                  <Feather name="log-out" size={18} color="rgba(255,255,255,0.7)" />
+                  <Feather name="log-out" size={14} color="#fff" />
+                  <Text style={styles.logoutBtnText}>Sign Out</Text>
                 </Pressable>
               </View>
             </View>
@@ -271,8 +273,10 @@ const styles = StyleSheet.create({
   headerTopRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 20 },
   headerTitle: { fontSize: 16, fontFamily: "Inter_600SemiBold", color: "#fff" },
   headerActions: { flexDirection: "row", gap: 8 },
-  editBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" },
-  logoutBtn: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
+  editBtn: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 5 },
+  editBtnText: { fontSize: 13, fontFamily: "Inter_600SemiBold", color: "#1D4ED8" },
+  logoutBtn: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 1.5, borderColor: "rgba(255,255,255,0.55)", alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 5 },
+  logoutBtnText: { fontSize: 13, fontFamily: "Inter_600SemiBold", color: "#fff" },
   avatarSection: { alignItems: "center", marginBottom: 20 },
   bigAvatar: { width: 80, height: 80, borderRadius: 40, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center", marginBottom: 12 },
   bigAvatarText: { fontSize: 28, fontFamily: "Inter_700Bold", color: "#fff" },
