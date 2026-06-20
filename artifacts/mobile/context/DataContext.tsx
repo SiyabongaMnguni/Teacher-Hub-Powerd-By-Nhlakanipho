@@ -32,7 +32,7 @@ interface DataContextType {
 const DataContext = createContext<DataContextType | null>(null);
 
 const RESOURCES_KEY = "teacherhub_resources";
-const SEEDED_KEY = "teacherhub_seeded_v2";
+const SEEDED_KEY = "teacherhub_seeded_v3";
 const SEED_TEACHERS_KEY = "teacherhub_seed_teachers";
 
 const SEED_TEACHERS: Teacher[] = [
@@ -46,9 +46,9 @@ const SEED_TEACHERS: Teacher[] = [
     grade: "Grade 10",
     subject: "Mathematics",
     bio: "Passionate about making maths accessible to all learners. 8 years of teaching experience and always looking for new ways to inspire students.",
-    phone: "",
-    tiktok: "",
-    otherLinks: [],
+    phone: "+27 82 345 6789",
+    tiktok: "@sarah_maths_za",
+    otherLinks: ["https://www.khanacademy.org/math/algebra"],
     joinedAt: new Date(Date.now() - 86400000 * 60).toISOString(),
   },
   {
@@ -61,9 +61,9 @@ const SEED_TEACHERS: Teacher[] = [
     grade: "Grade 7-9",
     subject: "Life Sciences",
     bio: "Science teacher and nature enthusiast. Creating engaging lessons that connect learners with the natural world around them.",
-    phone: "",
-    tiktok: "",
-    otherLinks: [],
+    phone: "+27 71 234 5678",
+    tiktok: "@mr_mokwena_science",
+    otherLinks: ["https://www.youtube.com/c/KhanAcademyAfrica"],
     joinedAt: new Date(Date.now() - 86400000 * 90).toISOString(),
   },
   {
@@ -76,9 +76,9 @@ const SEED_TEACHERS: Teacher[] = [
     grade: "Grade 4-6",
     subject: "English",
     bio: "Helping young learners fall in love with language and storytelling. Every child has a story worth telling.",
-    phone: "",
+    phone: "+27 61 987 6543",
     tiktok: "@ms_priya_teaches",
-    otherLinks: ["https://www.youtube.com/@priyateaches"],
+    otherLinks: ["https://www.youtube.com/watch?v=NzjA8DkKh4k"],
     joinedAt: new Date(Date.now() - 86400000 * 45).toISOString(),
   },
 ];
@@ -92,13 +92,13 @@ const SEED_RESOURCES: Resource[] = [
     userProvince: "KwaZulu-Natal",
     title: "Grade 10 Algebra Test – Term 2",
     description:
-      "A comprehensive test covering linear equations, quadratic equations, and algebraic expressions. Includes full memorandum. Suitable for Grade 10 Pure Maths learners.",
+      "A comprehensive test covering linear equations, quadratic equations, and algebraic expressions. Includes full memorandum. Suitable for Grade 10 Pure Maths learners. Tap the link below to open and download the test paper.",
     type: "test",
-    url: "",
+    url: "https://drive.google.com/file/d/1zMR2N3KGFGv7yGYL5F2Kx9rPFMaA3Thz/view?usp=sharing",
     grade: "Grade 10",
     subject: "Mathematics",
     province: "KwaZulu-Natal",
-    likes: [],
+    likes: ["seed-2", "seed-3"],
     createdAt: new Date(Date.now() - 86400000 * 3).toISOString(),
   },
   {
@@ -109,13 +109,13 @@ const SEED_RESOURCES: Resource[] = [
     userProvince: "Gauteng",
     title: "Photosynthesis – Notes & Diagrams",
     description:
-      "Detailed lesson notes on photosynthesis with labelled chloroplast diagrams, the light and dark reactions, and fun classroom activities. Suitable for Grade 7–9.",
+      "Detailed lesson notes on photosynthesis with labelled chloroplast diagrams, the light and dark reactions, and fun classroom activities. Suitable for Grade 7–9. Open the link for a full explanation with diagrams.",
     type: "document",
-    url: "",
+    url: "https://www.khanacademy.org/science/ap-biology/cellular-energetics/photosynthesis/a/steps-of-photosynthesis",
     grade: "Grade 8",
     subject: "Life Sciences",
     province: "Gauteng",
-    likes: [],
+    likes: ["seed-1"],
     createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
   },
   {
@@ -126,13 +126,13 @@ const SEED_RESOURCES: Resource[] = [
     userProvince: "KwaZulu-Natal",
     title: "Khan Academy – Linear Equations Video Series",
     description:
-      "An excellent free video series covering linear equations from basics to advanced. Perfect for Grade 10 learners who need extra support or exam revision.",
+      "An excellent free video series covering linear equations from basics to advanced. Perfect for Grade 10 learners who need extra support or exam revision. Over 20 short videos with practice exercises.",
     type: "video",
-    url: "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:linear-equations-graphs",
+    url: "https://www.youtube.com/watch?v=MXV65i9g1Xg",
     grade: "Grade 10",
     subject: "Mathematics",
     province: "KwaZulu-Natal",
-    likes: [],
+    likes: ["seed-2", "seed-3"],
     createdAt: new Date(Date.now() - 86400000 * 7).toISOString(),
   },
   {
@@ -143,13 +143,13 @@ const SEED_RESOURCES: Resource[] = [
     userProvince: "Western Cape",
     title: "Creative Writing Lesson Plan – Grade 4",
     description:
-      "A fun and engaging lesson plan for creative writing. Includes warm-up activities, story starters, peer review exercises, and a simple assessment rubric.",
+      "A fun and engaging lesson plan for creative writing. Includes warm-up activities, story starters, peer review exercises, and a simple assessment rubric. Open the link to view the full lesson plan document.",
     type: "document",
-    url: "",
+    url: "https://www.readwritethink.org/classroom-resources/lesson-plans/personal-narrative-writing-grades-3-5",
     grade: "Grade 4",
     subject: "English",
     province: "Western Cape",
-    likes: [],
+    likes: ["seed-1", "seed-2"],
     createdAt: new Date(Date.now() - 86400000 * 10).toISOString(),
   },
   {
@@ -158,15 +158,15 @@ const SEED_RESOURCES: Resource[] = [
     userName: "John Mokwena",
     userSchool: "Soweto Secondary School",
     userProvince: "Gauteng",
-    title: "Grade 7 Science Test – Ecosystems & Biodiversity",
+    title: "Grade 7 Science – Ecosystems & Biodiversity Video",
     description:
-      "End-of-term test on ecosystems, food chains, biodiversity, and environmental conservation. Includes multiple choice, short answer, and extended writing. Memorandum included.",
-    type: "test",
-    url: "",
+      "A clear and engaging video lesson on ecosystems, food chains, biodiversity, and environmental conservation aligned to the CAPS curriculum. Great for learner self-study or whole-class teaching.",
+    type: "video",
+    url: "https://www.youtube.com/watch?v=H6tu5pFQPNA",
     grade: "Grade 7",
     subject: "Life Sciences",
     province: "Gauteng",
-    likes: [],
+    likes: ["seed-3"],
     createdAt: new Date(Date.now() - 86400000 * 14).toISOString(),
   },
 ];
