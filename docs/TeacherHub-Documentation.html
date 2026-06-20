@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TeacherHub — Technical Documentation</title>
+<style>
+  :root {
+    --blue: #2563EB;
+    --orange: #F97316;
+    --dark: #111827;
+    --gray: #6B7280;
+    --light: #F9FAFB;
+    --border: #E5E7EB;
+    --code-bg: #1E293B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fff;
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .cover {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 60%, #1E40AF 100%);
+    color: white;
+    padding: 80px 60px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover h1 { font-size: 48px; font-weight: 800; margin-bottom: 10px; }
+  .cover p { font-size: 18px; opacity: 0.85; max-width: 520px; margin-bottom: 24px; }
+  .cover-meta { display: flex; gap: 28px; font-size: 13px; opacity: 0.75; }
+  .toc { background: var(--light); border-bottom: 1px solid var(--border); padding: 32px 60px; }
+  .toc h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+  .toc ol { list-style: decimal; padding-left: 20px; column-count: 2; column-gap: 40px; }
+  .toc li { margin-bottom: 6px; break-inside: avoid; }
+  .toc a { color: var(--blue); text-decoration: none; font-size: 14px; }
+  .toc a:hover { text-decoration: underline; }
+  .content { max-width: 860px; margin: 0 auto; padding: 48px 60px 80px; }
+  h2 {
+    font-size: 26px; font-weight: 700; color: var(--dark);
+    margin-top: 56px; margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--blue);
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 17px; font-weight: 700; margin-top: 28px; margin-bottom: 10px; color: var(--dark); }
+  h4 { font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 6px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em; }
+  p { margin-bottom: 14px; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 5px; }
+  code {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: #c0392b;
+  }
+  pre {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 18px 0;
+    position: relative;
+  }
+  pre code {
+    background: none;
+    border: none;
+    color: #E2E8F0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag-blue { background: #EFF6FF; color: var(--blue); }
+  .tag-green { background: #F0FDF4; color: #16A34A; }
+  .tag-orange { background: #FFF7ED; color: var(--orange); }
+  .tag-gray { background: #F3F4F6; color: #374151; }
+  .info-box {
+    background: #EFF6FF;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .warn-box {
+    background: #FFF7ED;
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .success-box {
+    background: #F0FDF4;
+    border-left: 4px solid #16A34A;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .info-box strong, .warn-box strong, .success-box strong { display: block; margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--light);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray);
+  }
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--light); }
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .flow-num {
+    background: var(--blue);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: var(--light);
+  }
+  .card h4 { margin-top: 0; color: var(--blue); font-size: 13px; }
+  .card p { margin-bottom: 0; font-size: 14px; }
+  .status-ready {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #DCFCE7;
+    color: #15803D;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .status-ready::before { content: "✓"; font-weight: 900; }
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  @media print {
+    .toc { page-break-after: always; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Technical Documentation</div>
+  <h1>TeacherHub</h1>
+  <p>A mobile platform where teachers share teaching resources, connect across schools and provinces, and grow together.</p>
+  <div class="cover-meta">
+    <span>Version 1.0</span>
+    <span>Platform: iOS · Android · Web</span>
+    <span>June 2026</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#launch-status">Launch Readiness Status</a></li>
+    <li><a href="#recommended-ide">Recommended IDE</a></li>
+    <li><a href="#tech-stack">Full Tech Stack</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#app-flows">App Flows</a></li>
+    <li><a href="#data-architecture">Data Architecture</a></li>
+    <li><a href="#screens-reference">Screens Reference</a></li>
+    <li><a href="#running-locally">Running Locally</a></li>
+    <li><a href="#making-changes">Making Changes</a></li>
+    <li><a href="#maintenance-guide">Maintenance Guide</a></li>
+    <li><a href="#future-roadmap">Future Roadmap</a></li>
+  </ol>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+<!-- 1. LAUNCH STATUS -->
+<h2 id="launch-status">1. Launch Readiness Status</h2>
+<p><span class="status-ready">App is Ready to Launch</span></p>
+<p>All core features are implemented and working. Below is a feature checklist:</p>
+<table>
+  <tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>User Registration</td><td><span class="tag tag-green">Ready</span></td><td>Name, email, password, school, province, grade, subject</td></tr>
+  <tr><td>User Login / Logout</td><td><span class="tag tag-green">Ready</span></td><td>Persistent session via AsyncStorage</td></tr>
+  <tr><td>Resource Feed</td><td><span class="tag tag-green">Ready</span></td><td>Filter by type, pull-to-refresh</td></tr>
+  <tr><td>Explore / Search</td><td><span class="tag tag-green">Ready</span></td><td>Search resources and teachers</td></tr>
+  <tr><td>Share Resources</td><td><span class="tag tag-green">Ready</span></td><td>Documents, tests, video links</td></tr>
+  <tr><td>Like Resources</td><td><span class="tag tag-green">Ready</span></td><td>Persisted per user</td></tr>
+  <tr><td>Teacher Profiles</td><td><span class="tag tag-green">Ready</span></td><td>Bio, phone, TikTok, links, resources</td></tr>
+  <tr><td>Edit Profile</td><td><span class="tag tag-green">Ready</span></td><td>Full in-app editor</td></tr>
+  <tr><td>Resource Detail Page</td><td><span class="tag tag-green">Ready</span></td><td>Open external links</td></tr>
+  <tr><td>Seed / Demo Data</td><td><span class="tag tag-green">Ready</span></td><td>3 demo teachers, 5 demo resources on first launch</td></tr>
+  <tr><td>Backend / Database</td><td><span class="tag tag-orange">Phase 2</span></td><td>Currently using AsyncStorage (local device only)</td></tr>
+  <tr><td>File Uploads</td><td><span class="tag tag-orange">Phase 2</span></td><td>Metadata only; no binary file storage yet</td></tr>
+  <tr><td>Push Notifications</td><td><span class="tag tag-orange">Phase 2</span></td><td>Not yet implemented</td></tr>
+</table>
+
+<div class="warn-box">
+  <strong>⚠ Important Note for Phase 1 Launch</strong>
+  The app currently stores all data on the user's device (AsyncStorage). This means teacher accounts and resources are not shared between different phones. Phase 2 should add a cloud backend (e.g. Supabase or a REST API) so data is shared across all users.
+</div>
+
+<!-- 2. RECOMMENDED IDE -->
+<h2 id="recommended-ide">2. Recommended IDE for Maintenance</h2>
+
+<div class="grid-2">
+  <div class="card">
+    <h4>Primary Recommendation</h4>
+    <p><strong>Visual Studio Code</strong> (VS Code)<br/>
+    The best choice for this project. Free, widely supported, works on macOS, Windows, and Linux.</p>
+  </div>
+  <div class="card">
+    <h4>Alternative</h4>
+    <p><strong>Cursor</strong> or <strong>WebStorm</strong><br/>
+    Cursor is VS Code + AI. WebStorm is a paid JetBrains IDE with strong React Native support.</p>
+  </div>
+</div>
+
+<h3>Required VS Code Extensions</h3>
+<table>
+  <tr><th>Extension</th><th>Publisher</th><th>Why</th></tr>
+  <tr><td>ESLint</td><td>Microsoft</td><td>Catches code quality issues in real time</td></tr>
+  <tr><td>Prettier</td><td>Prettier</td><td>Auto-formats code on save</td></tr>
+  <tr><td>TypeScript (built-in)</td><td>Microsoft</td><td>Type checking and auto-complete</td></tr>
+  <tr><td>React Native Tools</td><td>Microsoft</td><td>Debugger and emulator support</td></tr>
+  <tr><td>Expo Tools</td><td>Expo</td><td>Run Expo commands from VS Code</td></tr>
+  <tr><td>GitLens</td><td>GitKraken</td><td>Track who changed what and when</td></tr>
+  <tr><td>Path Intellisense</td><td>Christian Kohler</td><td>Auto-completes file paths</td></tr>
+</table>
+
+<h3>Recommended VS Code Settings</h3>
+<pre><code>{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "editor.tabSize": 2,
+  "files.trimTrailingWhitespace": true
+}</code></pre>
+
+<!-- 3. TECH STACK -->
+<h2 id="tech-stack">3. Full Tech Stack</h2>
+
+<h3>Platform & Framework</h3>
+<table>
+  <tr><th>Technology</th><th>Version</th><th>Role</th></tr>
+  <tr><td>Expo</td><td>~54.x</td><td>Mobile app framework; handles iOS, Android, and Web builds</td></tr>
+  <tr><td>React Native</td><td>0.76.x</td><td>Native UI rendering on mobile devices</td></tr>
+  <tr><td>expo-router</td><td>~4.x</td><td>File-based navigation (like Next.js, but for mobile)</td></tr>
+  <tr><td>TypeScript</td><td>5.9</td><td>Type-safe JavaScript; prevents runtime bugs</td></tr>
+  <tr><td>Node.js</td><td>24</td><td>JavaScript runtime for build tools</td></tr>
+</table>
+
+<h3>State & Persistence</h3>
+<table>
+  <tr><th>Technology</th><th>Version</th><th>Role</th></tr>
+  <tr><td>React Context API</td><td>Built-in</td><td>Global state for authentication and resource data</td></tr>
+  <tr><td>AsyncStorage</td><td>2.2.0</td><td>On-device storage (like localStorage for mobile)</td></tr>
+</table>
+
+<h3>UI & Design</h3>
+<table>
+  <tr><th>Technology</th><th>Version</th><th>Role</th></tr>
+  <tr><td>React Native (core components)</td><td>—</td><td>View, Text, Pressable, FlatList, etc.</td></tr>
+  <tr><td>@expo/vector-icons (Feather)</td><td>—</td><td>Icon set used throughout the app</td></tr>
+  <tr><td>expo-symbols</td><td>—</td><td>Native SF Symbols on iOS 18+</td></tr>
+  <tr><td>expo-blur</td><td>—</td><td>iOS-style frosted glass tab bar</td></tr>
+  <tr><td>expo-linear-gradient</td><td>—</td><td>Gradient backgrounds</td></tr>
+  <tr><td>expo-haptics</td><td>—</td><td>Vibration feedback on touch</td></tr>
+  <tr><td>@expo-google-fonts/inter</td><td>—</td><td>Inter font family (UI typeface)</td></tr>
+  <tr><td>react-native-safe-area-context</td><td>—</td><td>Handles iPhone notch and home indicator</td></tr>
+  <tr><td>react-native-gesture-handler</td><td>—</td><td>Smooth swipe and touch gestures</td></tr>
+  <tr><td>react-native-keyboard-controller</td><td>—</td><td>Smooth keyboard avoidance behaviour</td></tr>
+</table>
+
+<h3>Navigation</h3>
+<table>
+  <tr><th>Technology</th><th>Role</th></tr>
+  <tr><td>expo-router (file-based)</td><td>Each file in <code>app/</code> = one screen; folder structure = nav structure</td></tr>
+  <tr><td>expo-router/unstable-native-tabs</td><td>Native iOS 26 tab bar when available (Liquid Glass style)</td></tr>
+  <tr><td>expo-linking</td><td>Opens external URLs (tel:, https:, tiktok)</td></tr>
+</table>
+
+<h3>Build & Tooling</h3>
+<table>
+  <tr><th>Technology</th><th>Role</th></tr>
+  <tr><td>pnpm workspaces</td><td>Monorepo package manager; runs multiple apps from one repo</td></tr>
+  <tr><td>Metro</td><td>React Native JavaScript bundler (comes with Expo)</td></tr>
+  <tr><td>Expo Go</td><td>Phone app to scan QR and preview on a real device</td></tr>
+  <tr><td>EAS Build</td><td>Expo's cloud service to produce .apk / .ipa for store release</td></tr>
+</table>
+
+<h3>Colour Theme</h3>
+<pre><code>Primary Blue:  #2563EB  — buttons, links, active states
+Accent Orange: #F97316  — highlights, secondary actions
+Dark Text:     #111827
+Muted Text:    #6B7280
+Background:    #F9FAFB  (light) / #111827 (dark)
+Card:          #FFFFFF  (light) / #1F2937 (dark)</code></pre>
+
+<!-- 4. PROJECT STRUCTURE -->
+<h2 id="project-structure">4. Project Structure</h2>
+<pre><code>workspace/
+├── artifacts/
+│   ├── mobile/                     ← Main Expo app (you work here)
+│   │   ├── app/                    ← Screens (file = route)
+│   │   │   ├── _layout.tsx         ← Root layout, font loading, providers
+│   │   │   ├── index.tsx           ← Startup redirect (login or feed)
+│   │   │   ├── login.tsx           ← Login screen
+│   │   │   ├── register.tsx        ← Registration screen
+│   │   │   ├── (tabs)/
+│   │   │   │   ├── _layout.tsx     ← Tab bar configuration
+│   │   │   │   ├── feed.tsx        ← Home feed of resources
+│   │   │   │   ├── explore.tsx     ← Search screen
+│   │   │   │   ├── upload.tsx      ← Share a resource
+│   │   │   │   └── profile.tsx     ← My profile
+│   │   │   ├── resource/
+│   │   │   │   └── [id].tsx        ← Resource detail page
+│   │   │   └── teacher/
+│   │   │       └── [id].tsx        ← Teacher profile page
+│   │   ├── components/
+│   │   │   ├── ResourceCard.tsx    ← Card shown in Feed and Teacher profile
+│   │   │   ├── TeacherCard.tsx     ← Card shown in Explore tab
+│   │   │   └── ErrorBoundary.tsx   ← Catches render crashes
+│   │   ├── context/
+│   │   │   ├── AuthContext.tsx     ← Login, logout, current user state
+│   │   │   └── DataContext.tsx     ← All resource + teacher data, seed logic
+│   │   ├── constants/
+│   │   │   └── colors.ts           ← Theme colour tokens
+│   │   ├── hooks/
+│   │   │   └── useColors.ts        ← Returns theme colours based on dark/light mode
+│   │   └── assets/images/
+│   │       └── icon.png            ← App icon
+│   └── api-server/                 ← Express API (Phase 2, not used yet)
+└── pnpm-workspace.yaml             ← Monorepo configuration</code></pre>
+
+<!-- 5. APP FLOWS -->
+<h2 id="app-flows">5. App Flows</h2>
+
+<h3>Authentication Flow</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>App launches → <code>app/index.tsx</code> checks AsyncStorage for a saved user session</div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>If a user is logged in → redirect to <code>/(tabs)/feed</code> (home feed)</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>If no session → redirect to <code>/login</code></div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Login screen: enter email + password → validates against stored users → saves session</div></div>
+<div class="flow-step"><div class="flow-num">5</div><div>Register screen: fill in name, email, school, province, grade, subject, password → creates account → logs in automatically</div></div>
+<div class="flow-step"><div class="flow-num">6</div><div>Logout: clears session key from AsyncStorage → redirects back to <code>/login</code></div></div>
+
+<h3>Resource Browse Flow (Feed Tab)</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Feed screen loads all resources from <code>DataContext</code></div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Filter chips (All / Documents / Tests / Videos) filter the list in real time</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Pull to refresh re-renders the list</div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Tap a resource card → navigate to <code>/resource/[id]</code></div></div>
+<div class="flow-step"><div class="flow-num">5</div><div>Tap "Like" → user ID added to resource's likes array, persisted to AsyncStorage</div></div>
+<div class="flow-step"><div class="flow-num">6</div><div>Tap teacher name or avatar → navigate to <code>/teacher/[id]</code></div></div>
+
+<h3>Search / Explore Flow</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Explore tab shows a search bar and two toggle buttons: Resources | Teachers</div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Type a keyword → filters by title, subject, grade, school, province, or teacher name</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Resources view: shows matching <code>ResourceCard</code> components</div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Teachers view: shows matching <code>TeacherCard</code> components</div></div>
+<div class="flow-step"><div class="flow-num">5</div><div>Tap any result to open the detail page</div></div>
+
+<h3>Share Resource Flow</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Tap the Share tab (+ icon)</div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Fill in: title, description, resource type (Document / Test / Video), grade level, subject, optional external link</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Tap "Share Resource" → new resource added to <code>DataContext</code> and persisted to AsyncStorage</div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Resource instantly appears in Feed and on the teacher's profile</div></div>
+
+<h3>Profile Flow</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Profile tab shows: avatar initials, name, school, stats (resources, likes), bio, contact info, TikTok, links</div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Tap "Edit Profile" → opens an inline editor for all profile fields</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Tap phone number → opens dialler</div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Tap TikTok → opens TikTok profile in browser</div></div>
+<div class="flow-step"><div class="flow-num">5</div><div>Scroll down → see all resources shared by this teacher</div></div>
+<div class="flow-step"><div class="flow-num">6</div><div>Tap "Logout" → clears session, goes to login screen</div></div>
+
+<!-- 6. DATA ARCHITECTURE -->
+<h2 id="data-architecture">6. Data Architecture</h2>
+
+<div class="info-box">
+  <strong>Phase 1 — Local Device Storage</strong>
+  All data is stored on the user's phone using AsyncStorage. No internet connection or server is required. Data does not sync between devices.
+</div>
+
+<h3>AsyncStorage Keys</h3>
+<table>
+  <tr><th>Key</th><th>Type</th><th>Contents</th></tr>
+  <tr><td><code>teacherhub_users</code></td><td>JSON Array</td><td>All registered teacher accounts</td></tr>
+  <tr><td><code>teacherhub_current_user</code></td><td>String</td><td>ID of the currently logged-in user</td></tr>
+  <tr><td><code>teacherhub_resources</code></td><td>JSON Array</td><td>All shared resources</td></tr>
+  <tr><td><code>teacherhub_seeded_v2</code></td><td>Boolean string</td><td>Flag to prevent duplicate seed data on re-launch</td></tr>
+</table>
+
+<h3>Teacher (User) Object</h3>
+<pre><code>{
+  id:         string,     // Unique ID (timestamp + random)
+  name:       string,     // Full name
+  email:      string,     // Login email
+  password:   string,     // Stored as plain text (Phase 2: hash this!)
+  school:     string,     // School name
+  province:   string,     // SA province
+  grade:      string,     // Grade level e.g. "Grade 10"
+  subject:    string,     // Subject e.g. "Mathematics"
+  bio:        string,     // Optional profile bio
+  phone:      string,     // Optional WhatsApp number
+  tiktok:     string,     // Optional TikTok @handle
+  otherLinks: string[],   // Optional array of URLs
+  createdAt:  string      // ISO date string
+}</code></pre>
+
+<h3>Resource Object</h3>
+<pre><code>{
+  id:          string,    // Unique ID
+  userId:      string,    // ID of the teacher who shared it
+  title:       string,    // Resource title
+  description: string,    // Full description
+  type:        "document" | "test" | "video",
+  subject:     string,    // Subject area
+  grade:       string,    // Target grade
+  externalLink:string,    // Optional URL (video link, Google Drive, etc.)
+  likes:       string[],  // Array of user IDs who liked it
+  createdAt:   string     // ISO date string
+}</code></pre>
+
+<h3>Seed Data</h3>
+<p>On first launch, the app loads 3 demo teacher accounts and 5 demo resources. The seed key <code>teacherhub_seeded_v2</code> controls this. To re-run seeding (e.g. for testing), change the key value in <code>context/DataContext.tsx</code>:</p>
+<pre><code>const SEEDED_KEY = "teacherhub_seeded_v3"; // bump the number</code></pre>
+
+<!-- 7. SCREENS REFERENCE -->
+<h2 id="screens-reference">7. Screens Reference</h2>
+<table>
+  <tr><th>Screen</th><th>File</th><th>Route</th><th>Description</th></tr>
+  <tr><td>Startup redirect</td><td>app/index.tsx</td><td>/</td><td>Decides where to go on launch</td></tr>
+  <tr><td>Login</td><td>app/login.tsx</td><td>/login</td><td>Email + password form</td></tr>
+  <tr><td>Register</td><td>app/register.tsx</td><td>/register</td><td>Create new account form</td></tr>
+  <tr><td>Feed</td><td>app/(tabs)/feed.tsx</td><td>/(tabs)/feed</td><td>Home resource feed with filter chips</td></tr>
+  <tr><td>Explore</td><td>app/(tabs)/explore.tsx</td><td>/(tabs)/explore</td><td>Search resources and teachers</td></tr>
+  <tr><td>Share</td><td>app/(tabs)/upload.tsx</td><td>/(tabs)/upload</td><td>Post a new resource</td></tr>
+  <tr><td>My Profile</td><td>app/(tabs)/profile.tsx</td><td>/(tabs)/profile</td><td>View and edit own profile</td></tr>
+  <tr><td>Resource Detail</td><td>app/resource/[id].tsx</td><td>/resource/:id</td><td>Full resource view with open link</td></tr>
+  <tr><td>Teacher Profile</td><td>app/teacher/[id].tsx</td><td>/teacher/:id</td><td>Another teacher's profile and resources</td></tr>
+</table>
+
+<!-- 8. RUNNING LOCALLY -->
+<h2 id="running-locally">8. Running Locally</h2>
+
+<h3>Prerequisites</h3>
+<ul>
+  <li>Node.js 20+ (the project uses v24)</li>
+  <li>pnpm: <code>npm install -g pnpm</code></li>
+  <li>Expo Go app installed on your phone (from App Store or Google Play)</li>
+</ul>
+
+<h3>Install Dependencies</h3>
+<pre><code>pnpm install</code></pre>
+
+<h3>Start the Mobile App</h3>
+<pre><code>pnpm --filter @workspace/mobile run dev</code></pre>
+<p>A QR code will appear in the terminal. Scan it with Expo Go on your phone to open the app.</p>
+
+<h3>Open in Browser (Web Preview)</h3>
+<p>After starting, press <code>w</code> in the terminal to open the web version in your browser.</p>
+
+<h3>Typecheck (Catch Type Errors)</h3>
+<pre><code>pnpm run typecheck</code></pre>
+
+<!-- 9. MAKING CHANGES -->
+<h2 id="making-changes">9. Making Changes</h2>
+
+<h3>Adding a New Screen</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Create a new file in <code>artifacts/mobile/app/</code> — the filename becomes the route automatically</div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Example: <code>app/settings.tsx</code> → navigable at route <code>/settings</code></div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Add a <code>Stack.Screen</code> entry in <code>app/_layout.tsx</code> if you want a custom header title</div></div>
+
+<h3>Adding a New Tab</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Create <code>app/(tabs)/newscreen.tsx</code></div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Add the tab to <code>app/(tabs)/_layout.tsx</code> in both the <code>NativeTabLayout</code> and <code>ClassicTabLayout</code> sections</div></div>
+
+<h3>Changing the Theme Colours</h3>
+<p>Edit <code>constants/colors.ts</code> — all screens use <code>useColors()</code> hook which reads from this file.</p>
+
+<h3>Adding a Field to Teacher Profiles</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Add the field to the <code>Teacher</code> type in <code>context/AuthContext.tsx</code></div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Add the input to the edit profile form in <code>app/(tabs)/profile.tsx</code></div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Display it in <code>app/teacher/[id].tsx</code></div></div>
+
+<h3>Adding a New Resource Type</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Find the <code>type</code> field union in <code>context/DataContext.tsx</code></div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Add the new string value (e.g. <code>"worksheet"</code>)</div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>Update the filter chips in <code>app/(tabs)/feed.tsx</code></div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Update the type picker in <code>app/(tabs)/upload.tsx</code></div></div>
+
+<!-- 10. MAINTENANCE GUIDE -->
+<h2 id="maintenance-guide">10. Maintenance Guide</h2>
+
+<h3>Updating Expo</h3>
+<pre><code>pnpm --filter @workspace/mobile exec expo upgrade</code></pre>
+<div class="warn-box">
+  <strong>⚠ Always test on a real device after upgrading Expo.</strong>
+  Some native features (blur, symbols, haptics) can break between major versions.
+</div>
+
+<h3>Updating All Packages</h3>
+<pre><code>pnpm update --recursive</code></pre>
+
+<h3>Clearing App Data (for Testing)</h3>
+<p>Bump the seed key in <code>context/DataContext.tsx</code>:</p>
+<pre><code>const SEEDED_KEY = "teacherhub_seeded_v3"; // was v2</code></pre>
+<p>Then reload the app — all data is wiped and fresh seed data is loaded.</p>
+
+<h3>Debugging on Device</h3>
+<ul>
+  <li>Shake the phone inside Expo Go → opens developer menu</li>
+  <li>Press <code>j</code> in the terminal → opens Hermes JS debugger in Chrome</li>
+  <li>Check Metro bundler logs in the terminal for JavaScript errors</li>
+</ul>
+
+<h3>Common Issues</h3>
+<table>
+  <tr><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>App stuck on white screen</td><td>Check terminal for JS errors; try <code>r</code> (reload) in terminal</td></tr>
+  <tr><td>Fonts not loading</td><td>Ensure <code>useFonts()</code> returned true before rendering — the layout hides content until fonts are ready</td></tr>
+  <tr><td>AsyncStorage data stuck</td><td>Bump <code>SEEDED_KEY</code> in DataContext.tsx to reset all data</td></tr>
+  <tr><td>QR code won't scan</td><td>Ensure phone and computer are on the same Wi-Fi network</td></tr>
+  <tr><td>Metro bundler error</td><td>Stop the workflow, run <code>pnpm --filter @workspace/mobile exec expo start -c</code> to clear Metro cache</td></tr>
+  <tr><td>"Module not found" error</td><td>Run <code>pnpm install</code> again; check that the import path uses <code>@/</code> alias correctly</td></tr>
+</table>
+
+<h3>Publishing to App Stores (Phase 2)</h3>
+<div class="flow-step"><div class="flow-num">1</div><div>Create an Expo account at <a href="https://expo.dev">expo.dev</a></div></div>
+<div class="flow-step"><div class="flow-num">2</div><div>Run <code>pnpm --filter @workspace/mobile exec eas build --platform all</code></div></div>
+<div class="flow-step"><div class="flow-num">3</div><div>EAS (Expo Application Services) builds the .apk (Android) and .ipa (iOS) in the cloud</div></div>
+<div class="flow-step"><div class="flow-num">4</div><div>Submit: <code>eas submit --platform android</code> and <code>eas submit --platform ios</code></div></div>
+
+<!-- 11. FUTURE ROADMAP -->
+<h2 id="future-roadmap">11. Future Roadmap (Phase 2+)</h2>
+<table>
+  <tr><th>Feature</th><th>Priority</th><th>Notes</th></tr>
+  <tr><td>Cloud backend (Supabase / PostgreSQL)</td><td><span class="tag tag-blue">High</span></td><td>Share data across all users' phones</td></tr>
+  <tr><td>Real file uploads</td><td><span class="tag tag-blue">High</span></td><td>Upload PDF / Word docs to cloud storage</td></tr>
+  <tr><td>Direct messaging between teachers</td><td><span class="tag tag-orange">Medium</span></td><td>In-app chat per teacher</td></tr>
+  <tr><td>Push notifications</td><td><span class="tag tag-orange">Medium</span></td><td>Notify when someone likes your resource</td></tr>
+  <tr><td>Comments on resources</td><td><span class="tag tag-orange">Medium</span></td><td>Discussion threads</td></tr>
+  <tr><td>Password hashing</td><td><span class="tag tag-blue">High (security)</span></td><td>Use bcrypt before going to cloud backend</td></tr>
+  <tr><td>Province / subject communities</td><td><span class="tag tag-gray">Low</span></td><td>Group feeds by province or subject</td></tr>
+  <tr><td>Resource ratings (stars)</td><td><span class="tag tag-gray">Low</span></td><td>1–5 star rating instead of / alongside likes</td></tr>
+</table>
+
+</div>
+
+<div class="footer">
+  TeacherHub Technical Documentation &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; Confidential
+</div>
+
+</body>
+</html>

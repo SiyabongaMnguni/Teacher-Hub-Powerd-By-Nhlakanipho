@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "ia9xcEb-aCmT95MXqKT7T"
 uri = "file://artifacts/mobile/assets/images/icon.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "F9iHoiZmZ_gvCmwrcUKLu"
+uri = "file://docs/TeacherHub-Documentation.zip"
+type = "unspecified"
+title = "TeacherHub — Technical Documentation"
