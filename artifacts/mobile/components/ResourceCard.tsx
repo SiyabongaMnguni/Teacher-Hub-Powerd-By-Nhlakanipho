@@ -2,7 +2,7 @@ import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Resource } from "@/context/DataContext";
 import { useColors } from "@/hooks/useColors";
 
@@ -29,11 +29,19 @@ interface Props {
   onLike?: () => void;
   isLiked?: boolean;
   showLike?: boolean;
+  teacherPhoto?: string;
 }
 
-export function ResourceCard({ resource, onLike, isLiked, showLike }: Props) {
+export function ResourceCard({ resource, onLike, isLiked, showLike, teacherPhoto }: Props) {
   const colors = useColors();
   const typeColor = TYPE_COLORS[resource.type] ?? colors.primary;
+
+  const initials = resource.userName
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <Pressable
@@ -71,14 +79,13 @@ export function ResourceCard({ resource, onLike, isLiked, showLike }: Props) {
           onPress={() => router.push(`/teacher/${resource.userId}` as any)}
         >
           <View style={[styles.avatar, { backgroundColor: colors.primary + "18" }]}>
-            <Text style={[styles.avatarText, { color: colors.primary }]}>
-              {resource.userName
-                .split(" ")
-                .map((n) => n[0])
-                .join("")
-                .slice(0, 2)
-                .toUpperCase()}
-            </Text>
+            {teacherPhoto ? (
+              <Image source={{ uri: teacherPhoto }} style={styles.avatarImg} />
+            ) : (
+              <Text style={[styles.avatarText, { color: colors.primary }]}>
+                {initials}
+              </Text>
+            )}
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.teacherName, { color: colors.text }]} numberOfLines={1}>
@@ -170,7 +177,9 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
+  avatarImg: { width: 30, height: 30, borderRadius: 15 },
   avatarText: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
   teacherName: { fontSize: 13, fontFamily: "Inter_500Medium" },
   subjectText: { fontSize: 11, fontFamily: "Inter_400Regular" },

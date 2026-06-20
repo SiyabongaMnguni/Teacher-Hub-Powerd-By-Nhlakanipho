@@ -15,6 +15,7 @@ export interface Teacher {
   tiktok: string;
   otherLinks: string[];
   joinedAt: string;
+  profilePhoto?: string;
 }
 
 interface RegisterData {

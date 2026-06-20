@@ -1,6 +1,7 @@
 import { ResourceCard } from "@/components/ResourceCard";
 import { useAuth } from "@/context/AuthContext";
 import { Resource, useData } from "@/context/DataContext";
+
 import { useColors } from "@/hooks/useColors";
 import { Feather } from "@expo/vector-icons";
 import React, { useState } from "react";
@@ -30,7 +31,7 @@ export default function FeedScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
-  const { resources, likeResource, refreshTeachers } = useData();
+  const { resources, likeResource, refreshTeachers, teachers } = useData();
   const [filter, setFilter] = useState<Filter>("All");
   const [refreshing, setRefreshing] = useState(false);
 
@@ -120,6 +121,7 @@ export default function FeedScreen() {
             showLike={!!user}
             isLiked={!!user && item.likes.includes(user.id)}
             onLike={() => user && likeResource(item.id, user.id)}
+            teacherPhoto={teachers.find((t) => t.id === item.userId)?.profilePhoto}
           />
         )}
       />

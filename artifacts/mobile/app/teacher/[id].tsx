@@ -8,6 +8,7 @@ import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import {
   FlatList,
+  Image,
   Platform,
   Pressable,
   StyleSheet,
@@ -56,7 +57,11 @@ export default function TeacherProfileScreen() {
         <View>
           <View style={[styles.hero, { backgroundColor: "#1D4ED8" }]}>
             <View style={styles.bigAvatar}>
-              <Text style={styles.bigAvatarText}>{initials}</Text>
+              {teacher.profilePhoto ? (
+                <Image source={{ uri: teacher.profilePhoto }} style={styles.bigAvatarImg} />
+              ) : (
+                <Text style={styles.bigAvatarText}>{initials}</Text>
+              )}
             </View>
             <Text style={styles.heroName}>{teacher.name}</Text>
             <Text style={styles.heroSchool}>{teacher.school}</Text>
@@ -187,7 +192,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 14,
+    overflow: "hidden",
   },
+  bigAvatarImg: { width: 84, height: 84, borderRadius: 42 },
   bigAvatarText: { fontSize: 30, fontFamily: "Inter_700Bold", color: "#fff" },
   heroName: { fontSize: 22, fontFamily: "Inter_700Bold", color: "#fff", marginBottom: 4 },
   heroSchool: { fontSize: 13, fontFamily: "Inter_400Regular", color: "rgba(255,255,255,0.8)", marginBottom: 12 },

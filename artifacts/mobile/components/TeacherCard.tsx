@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Teacher } from "@/context/AuthContext";
 import { useColors } from "@/hooks/useColors";
 
@@ -29,7 +29,11 @@ export function TeacherCard({ teacher, resourceCount }: Props) {
       onPress={() => router.push(`/teacher/${teacher.id}` as any)}
     >
       <View style={[styles.avatar, { backgroundColor: colors.primary + "18" }]}>
-        <Text style={[styles.avatarText, { color: colors.primary }]}>{initials}</Text>
+        {teacher.profilePhoto ? (
+          <Image source={{ uri: teacher.profilePhoto }} style={styles.avatarImg} />
+        ) : (
+          <Text style={[styles.avatarText, { color: colors.primary }]}>{initials}</Text>
+        )}
       </View>
       <View style={styles.info}>
         <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>
@@ -84,7 +88,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
+    overflow: "hidden",
   },
+  avatarImg: { width: 50, height: 50, borderRadius: 25 },
   avatarText: { fontSize: 16, fontFamily: "Inter_700Bold" },
   info: { flex: 1 },
   name: { fontSize: 15, fontFamily: "Inter_600SemiBold", marginBottom: 2 },

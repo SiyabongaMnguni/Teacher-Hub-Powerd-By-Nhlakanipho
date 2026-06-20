@@ -4,12 +4,14 @@ import { useData } from "@/context/DataContext";
 import { useColors } from "@/hooks/useColors";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import * as ImagePicker from "expo-image-picker";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Alert,
   FlatList,
+  Image,
   Platform,
   Pressable,
   ScrollView,
@@ -68,6 +70,56 @@ export default function ProfileScreen() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }
 
+  async function handlePickPhoto() {
+    Alert.alert("Profile Photo", "Choose a photo source", [
+      {
+        text: "Camera",
+        onPress: async () => {
+          const { status } = await ImagePicker.requestCameraPermissionsAsync();
+          if (status !== "granted") {
+            Alert.alert("Permission needed", "Camera permission is required to take a photo.");
+            return;
+          }
+          const result = await ImagePicker.launchCameraAsync({
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.4,
+            base64: true,
+          });
+          if (!result.canceled && result.assets[0].base64) {
+            const uri = `data:image/jpeg;base64,${result.assets[0].base64}`;
+            await updateProfile({ profilePhoto: uri });
+            await refreshTeachers();
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+          }
+        },
+      },
+      {
+        text: "Photo Library",
+        onPress: async () => {
+          const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+          if (status !== "granted") {
+            Alert.alert("Permission needed", "Photo library permission is required.");
+            return;
+          }
+          const result = await ImagePicker.launchImageLibraryAsync({
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.4,
+            base64: true,
+          });
+          if (!result.canceled && result.assets[0].base64) {
+            const uri = `data:image/jpeg;base64,${result.assets[0].base64}`;
+            await updateProfile({ profilePhoto: uri });
+            await refreshTeachers();
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+          }
+        },
+      },
+      { text: "Cancel", style: "cancel" },
+    ]);
+  }
+
   async function handleLogout() {
     Alert.alert("Sign Out", "Are you sure you want to sign out?", [
       { text: "Cancel", style: "cancel" },
@@ -110,9 +162,18 @@ export default function ProfileScreen() {
             </View>
 
             <View style={styles.avatarSection}>
-              <View style={styles.bigAvatar}>
-                <Text style={styles.bigAvatarText}>{initials}</Text>
-              </View>
+              <Pressable onPress={handlePickPhoto} style={styles.avatarWrapper}>
+                <View style={styles.bigAvatar}>
+                  {user.profilePhoto ? (
+                    <Image source={{ uri: user.profilePhoto }} style={styles.bigAvatarImg} />
+                  ) : (
+                    <Text style={styles.bigAvatarText}>{initials}</Text>
+                  )}
+                </View>
+                <View style={styles.cameraOverlay}>
+                  <Feather name="camera" size={13} color="#fff" />
+                </View>
+              </Pressable>
               <Text style={styles.profileName}>{user.name}</Text>
               <Text style={styles.profileSchool}>{user.school}</Text>
               <View style={styles.badgeRow}>
@@ -278,8 +339,11 @@ const styles = StyleSheet.create({
   logoutBtn: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 1.5, borderColor: "rgba(255,255,255,0.55)", alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 5 },
   logoutBtnText: { fontSize: 13, fontFamily: "Inter_600SemiBold", color: "#fff" },
   avatarSection: { alignItems: "center", marginBottom: 20 },
-  bigAvatar: { width: 80, height: 80, borderRadius: 40, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center", marginBottom: 12 },
+  avatarWrapper: { position: "relative", marginBottom: 12 },
+  bigAvatar: { width: 84, height: 84, borderRadius: 42, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 2.5, borderColor: "rgba(255,255,255,0.5)" },
+  bigAvatarImg: { width: 84, height: 84, borderRadius: 42 },
   bigAvatarText: { fontSize: 28, fontFamily: "Inter_700Bold", color: "#fff" },
+  cameraOverlay: { position: "absolute", bottom: 0, right: 0, width: 26, height: 26, borderRadius: 13, backgroundColor: "#1D4ED8", borderWidth: 2, borderColor: "#fff", alignItems: "center", justifyContent: "center" },
   profileName: { fontSize: 20, fontFamily: "Inter_700Bold", color: "#fff", marginBottom: 4 },
   profileSchool: { fontSize: 13, fontFamily: "Inter_400Regular", color: "rgba(255,255,255,0.8)", marginBottom: 10 },
   badgeRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, justifyContent: "center" },
